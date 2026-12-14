@@ -1,0 +1,19 @@
+services:
+  callbot:
+    image: callbot:local
+    build: .
+    platform: linux/amd64
+    env_file: .env
+    environment:
+      GIGAAM_CACHE_DIR: /models/gigaam
+    volumes:
+      - models:/models
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  models:
